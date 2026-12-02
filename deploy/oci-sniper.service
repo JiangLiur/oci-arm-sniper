@@ -1,0 +1,19 @@
+[Unit]
+Description=OCI Always Free ARM (4C24G) Safe Scale-Up Sniper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/oci-arm-sniper
+ExecStartPre=/bin/sleep 5
+ExecStart=/home/ubuntu/oci-arm-sniper/.venv/bin/python -u /home/ubuntu/oci-arm-sniper/sniper.py --mode scale-up
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
