@@ -1,0 +1,20 @@
+# Sensitive local configs, keys & runtime artifacts — NEVER commit!
+config.json
+*.pem
+*.key
+*.pub
+.oci/
+
+# Runtime outputs & lock files
+snatched.json
+sniper.log
+*.log
+.sniper.lock
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

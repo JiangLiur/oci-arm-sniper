@@ -1,0 +1,50 @@
+{
+  "oci_config_file": "~/.oci/config",
+  "oci_profile": "DEFAULT",
+  "region": "ap-singapore-2",
+  "availability_domain": "<YOUR_AVAILABILITY_DOMAIN_EG_xxxx:AP-SINGAPORE-2-AD-1>",
+  "fault_domains": [
+    "FAULT-DOMAIN-1",
+    "FAULT-DOMAIN-2",
+    "FAULT-DOMAIN-3"
+  ],
+  "compartment_id": "ocid1.tenancy.oc1..<YOUR_TENANCY_OR_COMPARTMENT_OCID>",
+  "display_name": "oci-arm-vm",
+  "shape": "VM.Standard.A1.Flex",
+  "target_ocpus": 4,
+  "target_memory_gb": 24,
+  "step_up_tiers": [
+    { "ocpus": 4, "memory_gb": 24 },
+    { "ocpus": 3, "memory_gb": 18 },
+    { "ocpus": 2, "memory_gb": 12 },
+    { "ocpus": 1, "memory_gb": 6 }
+  ],
+  "image_id": "ocid1.image.oc1.<REGION>.<YOUR_UBUNTU_AARCH64_IMAGE_OCID>",
+  "subnet_id": "ocid1.subnet.oc1.<REGION>.<YOUR_PUBLIC_SUBNET_OCID>",
+  "assign_public_ip": true,
+  "boot_volume_size_gb": 150,
+  "boot_volume_vpus_per_gb": 10,
+  "ssh_public_key_file": "~/.ssh/id_ed25519.pub",
+  "free_tier_guard": {
+    "max_a1_ocpus": 4,
+    "max_a1_memory_gb": 24,
+    "max_total_storage_gb": 200
+  },
+  "polling": {
+    "interval_seconds": 45,
+    "jitter_seconds": 15,
+    "step_gap_seconds": 10,
+    "backoff_initial_seconds": 120,
+    "backoff_max_seconds": 1800,
+    "max_attempts": 0
+  },
+  "notify": {
+    "windows_toast": true,
+    "beep": true,
+    "bark_url": "",
+    "bark_group": "OCI-ARM",
+    "webhook_url": "",
+    "telegram_bot_token": "",
+    "telegram_chat_id": ""
+  }
+}
